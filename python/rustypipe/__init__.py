@@ -19,7 +19,7 @@ import warnings
 # torch warns on import when numpy is not installed; this package does not use numpy.
 warnings.filterwarnings("ignore", message="Failed to initialize NumPy", category=UserWarning)
 
-__version__ = "0.4.2"
+__version__ = "0.4.3"
 __all__ = ["annotate", "to_sud", "Pipeline", "backend"]
 
 _backend = None

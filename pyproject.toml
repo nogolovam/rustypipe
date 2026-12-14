@@ -1,6 +1,6 @@
 [project]
 name = "rustypipe"
-version = "0.4.2"
+version = "0.4.3"
 description = "UDPipe 2 inference with a Rust core and PyTorch models"
 readme = "README.md"
 requires-python = ">=3.11"

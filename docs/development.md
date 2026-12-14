@@ -87,7 +87,7 @@ next patch with `.dev0` (Python) / `-dev0` (Cargo). To release:
    compares the outputs with the original UDPipe 2's and Grew's (SHA-256 digests).
 8. Create the GitHub release with the changelog section as notes and all four files attached.
 9. Upload the Linux and Windows wheels and the source distribution to PyPI (first TestPyPI):
-   `uv publish --publish-url https://test.upload.pypi.org/legacy/ <files>`, then
+   `uv publish --publish-url https://test.pypi.org/legacy/ <files>`, then
    `uv publish <files>`. The Docker-backend wheel stays on GitHub only: on PyPI, pip would pick
    it instead of the source distribution where no native wheel fits.
 

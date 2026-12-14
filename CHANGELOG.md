@@ -6,9 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-14
+
+The first release on PyPI; the code is the same as in 0.4.2.
+
+### Changed
+- README: for CUDA torch in a uv project, a ready `pyproject.toml` snippet (the PyTorch index
+  as an explicit index for torch only, on Windows) and the reason why `torch` must be passed to
+  `uv add` too; the same for the cu126 builds (GPUs of compute capability 6.x), with pip and uv.
+
 ## [0.4.2] - 2026-12-14
 
-Available on PyPI.
+Not uploaded to PyPI; 0.4.3 is the same with a better README.
 
 ### Added
 - Packaging for PyPI: `pip install rustypipe` / `uv add rustypipe`, with project links,
@@ -51,6 +60,7 @@ on CPU and NVIDIA GPUs, and UD -> SUD conversion.
 - UD -> SUD byte-identical to Grew 1.21.0 on the 15 UD 2.17 test sets of Czech, German, Spanish,
   Estonian, Norwegian and Greek (52,820 sentences).
 
-[Unreleased]: https://github.com/nogolovam/rustypipe/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/nogolovam/rustypipe/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/nogolovam/rustypipe/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/nogolovam/rustypipe/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/nogolovam/rustypipe/releases/tag/v0.4.1

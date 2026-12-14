@@ -21,15 +21,36 @@ Or in a [uv](https://docs.astral.sh/uv/) project:
     uv add rustypipe                         # adds the dependency and installs it into .venv
     uv sync                                  # later, e.g. on another machine: recreate .venv
 
-On Linux, PyPI's torch runs on both CPU and NVIDIA GPUs. On Windows it is CPU-only: for an NVIDIA
-GPU, first install torch with CUDA from the PyTorch index, then rustypipe:
+On Linux, PyPI's torch runs on both CPU and NVIDIA GPUs. **On Windows it is CPU-only by default**.
+
+**For an NVIDIA GPU on Windows**, first install torch with CUDA from the PyTorch index, then rustypipe:
 
     pip install torch --index-url https://download.pytorch.org/whl/cu132
     pip install rustypipe
 
-For GPUs of compute capability 6.x (e.g. GTX 1080 Ti), on any OS, use torch 2.14.1 from
-`https://download.pytorch.org/whl/cu126`, the last builds supporting them. In a uv project, set
-up the index as in uv's [PyTorch guide](https://docs.astral.sh/uv/guides/integration/pytorch/).
+In a uv project, add this to the project's `pyproject.toml`:
+
+    [tool.uv.sources]
+    torch = { index = "pytorch-cu132", marker = "sys_platform == 'win32'" }
+
+    [[tool.uv.index]]
+    name = "pytorch-cu132"
+    url = "https://download.pytorch.org/whl/cu132"
+    explicit = true
+
+then run `uv add rustypipe torch`, or `uv add torch` if rustypipe is already in the project. uv
+takes torch from the PyTorch index only when torch is a direct dependency of the project.
+Without `torch` in `uv add`, Windows gets PyPI's CPU-only torch. `explicit = true` keeps every
+other package on PyPI. Linux keeps PyPI's torch, which has CUDA (see uv's
+[PyTorch guide](https://docs.astral.sh/uv/guides/integration/pytorch/) for other setups).
+
+**For GPUs of compute capability 6.x** (e.g. GTX 1080 Ti), on any OS, use torch 2.14.1 from
+`https://download.pytorch.org/whl/cu126`, the last builds supporting them. With pip:
+`pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126`, then rustypipe.
+
+In a uv project: the snippet above with `cu126` in place of `cu132` and without the `marker`
+part, then `uv add rustypipe "torch==2.14.1"`.
+
 Annotate on the GPU with `device="cuda"` (`annotate`, `Pipeline.load`; CLI `--device cuda`).
 On Windows with Smart App Control, which blocks rustypipe's native extension, rustypipe runs
 through Docker instead: see [docs/windows.md](https://github.com/nogolovam/rustypipe/blob/main/docs/windows.md).
