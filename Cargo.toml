@@ -1,6 +1,6 @@
 [package]
 name = "rustypipe"
-version = "0.4.1"
+version = "0.4.2"
 edition = "2024"
 authors = ["Michaela Nogolová", "Lennert De Smet"]
 license = "MPL-2.0"

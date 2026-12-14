@@ -6,9 +6,35 @@ tree decoding, lemma rules) and PyTorch with GPU support for the neural networks
 
 On CPU, its annotations are identical to the original UDPipe 2 with the official UD 2.17
 models; on an NVIDIA GPU it is 16-20x faster than on a 16-thread CPU and differs only in
-near-ties (see [docs/verification.md](docs/verification.md)).
+near-ties (see [docs/verification.md](https://github.com/nogolovam/rustypipe/blob/main/docs/verification.md)).
 
 ## Install
+
+From [PyPI](https://pypi.org/project/rustypipe/), for Python 3.11 or newer (ready-made wheels for
+Linux and Windows on x86-64; elsewhere pip builds rustypipe from source, which needs Rust):
+
+    pip install rustypipe
+
+Or in a [uv](https://docs.astral.sh/uv/) project:
+
+    uv init my-project && cd my-project      # a new project (skip this in an existing one)
+    uv add rustypipe                         # adds the dependency and installs it into .venv
+    uv sync                                  # later, e.g. on another machine: recreate .venv
+
+On Linux, PyPI's torch runs on both CPU and NVIDIA GPUs. On Windows it is CPU-only: for an NVIDIA
+GPU, first install torch with CUDA from the PyTorch index, then rustypipe:
+
+    pip install torch --index-url https://download.pytorch.org/whl/cu132
+    pip install rustypipe
+
+For GPUs of compute capability 6.x (e.g. GTX 1080 Ti), on any OS, use torch 2.14.1 from
+`https://download.pytorch.org/whl/cu126`, the last builds supporting them. In a uv project, set
+up the index as in uv's [PyTorch guide](https://docs.astral.sh/uv/guides/integration/pytorch/).
+Annotate on the GPU with `device="cuda"` (`annotate`, `Pipeline.load`; CLI `--device cuda`).
+On Windows with Smart App Control, which blocks rustypipe's native extension, rustypipe runs
+through Docker instead: see [docs/windows.md](https://github.com/nogolovam/rustypipe/blob/main/docs/windows.md).
+
+### From source
 
 Needs [uv](https://docs.astral.sh/uv/) and a Rust toolchain to build the core. Once, on Linux
 (with a C compiler, e.g. Debian/Ubuntu's `build-essential`):
@@ -18,8 +44,7 @@ Needs [uv](https://docs.astral.sh/uv/) and a Rust toolchain to build the core. O
 
 On Windows: Visual Studio Build Tools with the "Desktop development with C++" workload, then uv
 (`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`) and Rust
-(`rustup-init.exe` from <https://rustup.rs>, default options). Windows without building, or with
-Smart App Control on: see [docs/windows.md](docs/windows.md) (Docker image or wheel).
+(`rustup-init.exe` from <https://rustup.rs>, default options).
 
 Then, in a new shell:
 
@@ -27,9 +52,6 @@ Then, in a new shell:
     uv sync                      # creates .venv
     uv sync --extra gpu          # Windows with an NVIDIA GPU: CUDA torch
     uv sync --extra cucc-61      # NVIDIA GPU of compute capability 6.x (e.g. GTX 1080 Ti), any OS
-
-On Linux, PyPI's torch runs on both CPU and NVIDIA GPUs; on Windows it is CPU-only, hence the
-extra. Annotate on the GPU with `device="cuda"` (`annotate`, `Pipeline.load`; CLI `--device cuda`).
 
 ## Quick start
 
@@ -90,12 +112,12 @@ the model, and the workers are threads sharing it.
 
 ## Documentation
 
-- [CHANGELOG.md](CHANGELOG.md): releases.
-- [docs/windows.md](docs/windows.md): Docker image and Windows wheel.
-- [docs/verification.md](docs/verification.md): comparisons with UDPipe 2, LINDAT and CPU vs GPU.
-- [docs/sud.md](docs/sud.md): the UD -> SUD conversion, its verification against Grew and Grew's behaviour.
-- [docs/development.md](docs/development.md): building, tests, layout, design decisions, releases.
-- [docs/roadmap.md](docs/roadmap.md): open checks and planned work.
+- [CHANGELOG.md](https://github.com/nogolovam/rustypipe/blob/main/CHANGELOG.md): releases.
+- [docs/windows.md](https://github.com/nogolovam/rustypipe/blob/main/docs/windows.md): Docker image and Windows wheel.
+- [docs/verification.md](https://github.com/nogolovam/rustypipe/blob/main/docs/verification.md): comparisons with UDPipe 2, LINDAT and CPU vs GPU.
+- [docs/sud.md](https://github.com/nogolovam/rustypipe/blob/main/docs/sud.md): the UD -> SUD conversion, its verification against Grew and Grew's behaviour.
+- [docs/development.md](https://github.com/nogolovam/rustypipe/blob/main/docs/development.md): building, tests, layout, design decisions, releases.
+- [docs/roadmap.md](https://github.com/nogolovam/rustypipe/blob/main/docs/roadmap.md): open checks and planned work.
 
 ## Authors
 
@@ -104,10 +126,10 @@ Michaela Nogolová and Lennert De Smet.
 ## Licence
 
 Copyright 2026 Michaela Nogolová and Lennert De Smet. The code is licensed under the
-[Mozilla Public License 2.0](LICENSE). Some files are based on UDPipe 1 and UDPipe 2 by ÚFAL,
+[Mozilla Public License 2.0](https://github.com/nogolovam/rustypipe/blob/main/LICENSE). Some files are based on UDPipe 1 and UDPipe 2 by ÚFAL,
 Charles University (also MPL-2.0); the header of each such file names the original and its
 copyright holder. The wheels and the Docker image also contain Rust libraries under the MIT
-licence, listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+licence, listed in [THIRD_PARTY_LICENSES.txt](https://github.com/nogolovam/rustypipe/blob/main/THIRD_PARTY_LICENSES.txt).
 
 The models are not part of rustypipe and have their own licences, which every use must respect:
 
@@ -148,7 +170,7 @@ rustypipe would not exist without the work of others:
 
 ## Citing
 
-If you use rustypipe in research, please cite rustypipe ([CITATION.cff](CITATION.cff); GitHub's
+If you use rustypipe in research, please cite rustypipe ([CITATION.cff](https://github.com/nogolovam/rustypipe/blob/main/CITATION.cff); GitHub's
 "Cite this repository") together with the works whose models and methods produce the annotations:
 
 - Milan Straka. 2018. UDPipe 2.0 Prototype at CoNLL 2018 UD Shared Task. In *Proceedings of the

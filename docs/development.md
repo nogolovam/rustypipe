@@ -31,7 +31,8 @@ Tests that need something missing are skipped with the reason (`-rs` lists them)
 - a CUDA device (GPU test).
 
 `tests/reference/` holds the scripts comparing outputs with references (LINDAT, local
-UDPipe 2): `compare_outputs.py`, `diagnose.py`, `raw_text.py` and the LINDAT fetchers. Test sets
+UDPipe 2): `compare_outputs.py`, `diagnose.py`, `raw_text.py` and the LINDAT fetchers;
+`release_check.py` checks an installed rustypipe (e.g. a release wheel) on any system. Test sets
 and outputs go to `reference/` (not in git). See [verification.md](verification.md).
 
 ## Benchmarks
@@ -78,10 +79,17 @@ next patch with `.dev0` (Python) / `-dev0` (Cargo). To release:
 3. Commit "Release X.Y.Z".
 4. Publish it on the branch `public` (below), which also creates the tag `vX.Y.Z`.
 5. Bump to the next `.dev0` version in a separate commit.
-6. Build the wheels from the tag (`uv build --wheel`, `python scripts/build_docker_wheel.py`,
-   `scripts/build_windows_wheel.sh`), install them into fresh environments and compare their
-   output with the branch's; then create the GitHub release with the changelog section as notes
-   and the wheels attached.
+6. Build from the tag: the Linux wheel (`maturin build --release --locked`, a manylinux wheel),
+   the Windows wheel (`scripts/build_windows_wheel.sh`), the source distribution
+   (`maturin sdist`) and the Docker-backend wheel (`python scripts/build_docker_wheel.py`).
+7. Install each wheel into a fresh environment, outside the source tree, and run
+   `python tests/reference/release_check.py <work dir>` with it: it downloads UD test sets and
+   compares the outputs with the original UDPipe 2's and Grew's (SHA-256 digests).
+8. Create the GitHub release with the changelog section as notes and all four files attached.
+9. Upload the Linux and Windows wheels and the source distribution to PyPI (first TestPyPI):
+   `uv publish --publish-url https://test.upload.pypi.org/legacy/ <files>`, then
+   `uv publish <files>`. The Docker-backend wheel stays on GitHub only: on PyPI, pip would pick
+   it instead of the source distribution where no native wheel fits.
 
 ### The public repository
 

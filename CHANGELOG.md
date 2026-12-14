@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-14
+
+Available on PyPI.
+
+### Added
+- Packaging for PyPI: `pip install rustypipe` / `uv add rustypipe`, with project links,
+  keywords and classifiers; a source distribution for systems without a ready-made wheel.
+- `tests/reference/release_check.py`: checks an installed rustypipe on a new system against the
+  original UDPipe 2's and Grew's outputs (downloads the test sets; standard library only).
+
+### Changed
+- README: installation from PyPI first (pip or uv; CUDA torch on Windows), then from source;
+  links are absolute, so that they also work on PyPI.
+
 ## [0.4.1] - 2026-12-14
 
 First public release: UDPipe 2 inference with the UD 2.17 models, with a Rust core and PyTorch,
@@ -37,5 +51,6 @@ on CPU and NVIDIA GPUs, and UD -> SUD conversion.
 - UD -> SUD byte-identical to Grew 1.21.0 on the 15 UD 2.17 test sets of Czech, German, Spanish,
   Estonian, Norwegian and Greek (52,820 sentences).
 
-[Unreleased]: https://github.com/nogolovam/rustypipe/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/nogolovam/rustypipe/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/nogolovam/rustypipe/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/nogolovam/rustypipe/releases/tag/v0.4.1

@@ -1,6 +1,6 @@
 [project]
 name = "rustypipe"
-version = "0.4.1"
+version = "0.4.2"
 description = "UDPipe 2 inference with a Rust core and PyTorch models"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -8,6 +8,21 @@ authors = [{ name = "Michaela Nogolová" }, { name = "Lennert De Smet" }]
 license = "MPL-2.0"
 # Shipped in every wheel (.dist-info/licenses/): the binary links the crates listed there.
 license-files = ["LICENSE", "THIRD_PARTY_LICENSES.txt"]
+keywords = ["UDPipe", "Universal Dependencies", "NLP", "tokenization", "POS tagging",
+            "lemmatization", "dependency parsing", "CoNLL-U", "SUD"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Rust",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Environment :: GPU :: NVIDIA CUDA",
+]
 # tokenizers: TEMPORARY runtime dependency (embeddings.py uses it for the subword tokenization
 # of the transformer); the HuggingFace Python package wraps the same Rust crate that the Rust
 # core will compile in, and is dropped from here once it does. Then torch is the only one.
@@ -15,6 +30,9 @@ dependencies = ["torch>=2.6", "tokenizers>=0.20"]
 
 [project.urls]
 Repository = "https://github.com/nogolovam/rustypipe"
+Documentation = "https://github.com/nogolovam/rustypipe#readme"
+Changelog = "https://github.com/nogolovam/rustypipe/blob/main/CHANGELOG.md"
+Issues = "https://github.com/nogolovam/rustypipe/issues"
 
 [project.optional-dependencies]
 # Development only. numpy: needed by the original udpipe2_dataset.py, the oracle of the Rust
