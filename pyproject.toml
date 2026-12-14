@@ -1,0 +1,65 @@
+[project]
+name = "rustypipe"
+version = "0.4.1"
+description = "UDPipe 2 inference with a Rust core and PyTorch models"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Michaela Nogolová" }, { name = "Lennert De Smet" }]
+license = "MPL-2.0"
+# Shipped in every wheel (.dist-info/licenses/): the binary links the crates listed there.
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.txt"]
+# tokenizers: TEMPORARY runtime dependency (embeddings.py uses it for the subword tokenization
+# of the transformer); the HuggingFace Python package wraps the same Rust crate that the Rust
+# core will compile in, and is dropped from here once it does. Then torch is the only one.
+dependencies = ["torch>=2.6", "tokenizers>=0.20"]
+
+[project.urls]
+Repository = "https://github.com/nogolovam/rustypipe"
+
+[project.optional-dependencies]
+# Development only. numpy: needed by the original udpipe2_dataset.py, the oracle of the Rust
+# core tests. pytest: the test runner.
+dev = ["numpy", "pytest"]
+# The original UDPipe 1 (native code; blocked by Smart App Control on Windows): oracle and
+# speed baseline for the Rust port of the tokenizer and CoNLL-U I/O (tests/test_tokenizer.py).
+oracle = ["ufal.udpipe>=1.4"]
+# torch with CUDA. PyPI's Linux torch already has it; on Windows it comes from the
+# PyTorch index (uv only; with pip, install torch from that index first).
+gpu = ["torch>=2.6"]
+# torch with CUDA for GPUs of compute capability 6.x, e.g. GTX 1080 Ti: the cu126 builds, the
+# last to support them (torch 2.14.1).
+cucc-61 = ["torch>=2.6"]
+# Empty: uv needs a counterpart to declare the GPU extras as conflicting with the default torch.
+cpu = []
+
+[project.scripts]
+rustypipe = "rustypipe.__main__:main"
+rustypipe-convert = "rustypipe.convert.convert_model:main"
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+python-source = "python"
+module-name = "rustypipe._core"
+features = ["python"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu132", extra = "gpu", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cu126", extra = "cucc-61" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+conflicts = [[{ extra = "gpu" }, { extra = "cucc-61" }, { extra = "cpu" }]]

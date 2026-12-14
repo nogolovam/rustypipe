@@ -1,0 +1,20 @@
+# Build context = this repository; the image needs only Cargo.*, pyproject.toml, README.md,
+# src/ and python/ (see Dockerfile). Keep the large data directories out.
+.git
+.venv
+.idea
+.vscode
+target
+dist
+models
+reference
+benchmarks
+tests
+scripts
+docs
+**/__pycache__
+**/*.pyc
+# Locally built extensions (e.g. python/rustypipe/_core.abi3.so from an editable install)
+# must not end up in the Linux wheel next to the freshly built one.
+**/*.so
+**/*.pyd

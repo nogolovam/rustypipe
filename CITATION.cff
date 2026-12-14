@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  If you use rustypipe, please cite it as below, together with UDPipe 2 and the
+  models used (see "Citing" in README.md).
+title: "rustypipe: UDPipe 2 inference with a Rust core and PyTorch"
+type: software
+authors:
+  - given-names: Michaela
+    family-names: Nogolová
+  - given-names: Lennert
+    family-names: De Smet
+repository-code: "https://github.com/nogolovam/rustypipe"
+license: MPL-2.0
+keywords:
+  - Universal Dependencies
+  - UDPipe
+  - tokenization
+  - tagging
+  - lemmatization
+  - dependency parsing
+references:
+  - type: software
+    title: UDPipe 2
+    authors:
+      - given-names: Milan
+        family-names: Straka
+      - given-names: Jana
+        family-names: Straková
+    year: 2022
+    url: "http://hdl.handle.net/11234/1-4816"
+  - type: conference-paper
+    title: UDPipe 2.0 Prototype at CoNLL 2018 UD Shared Task
+    authors:
+      - given-names: Milan
+        family-names: Straka
+    year: 2018
+    collection-title: "Proceedings of the CoNLL 2018 Shared Task: Multilingual Parsing from Raw Text to Universal Dependencies"
+    start: 197
+    end: 207
+  - type: data
+    title: Universal Dependencies 2.17 models for UDPipe 2 (2025-11-25)
+    authors:
+      - given-names: Milan
+        family-names: Straka
+    year: 2025
+    url: "http://hdl.handle.net/11234/1-6046"
